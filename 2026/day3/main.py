@@ -23,24 +23,26 @@ def part2():
 
     tree_count = 0
 
-    for row_index, line in enumerate(array):
-        for column_index, char in enumerate(line):
+    for left_tree_row, line in enumerate(array):
+        for left_tree_column, char in enumerate(line):
             if char == "#":
-                left_tree_row = row_index
-                left_tree_column = column_index
-                for seek_column in range(column_index+1, len(line)):
-                    if line[seek_column] == "#":
-                        distance = seek_column - left_tree_column
-                        if row_index + distance < len(array) and array[row_index + distance][left_tree_column] == "#" and array[row_index + distance][
-                            seek_column] == "#":
+                for right_tree_column in range(left_tree_column+1, len(line)):
+                    if line[right_tree_column] == "#":
+                        distance = right_tree_column - left_tree_column
+                        if left_tree_row + distance < len(array) and array[left_tree_row + distance][left_tree_column] == "#" and array[left_tree_row + distance][
+                            right_tree_column] == "#":
                             tree_count += 1
 
-                    for seek_row in range(seek_column+1, len(array)):
-                        if array[seek_column][seek_row] == "#":
-                            row_distance = seek_row - left_tree_row
-                            column_distance = seek_column - left_tree_column
-                            if seek_row + row_distance < len(array) and seek_column + column_distance < len(line) and array[row_index + row_distance][left_tree_column + column_distance] == "#" and array[row_index + row_distance][
-                                seek_column + column_distance] == "#":
+                    for right_tree_row in range(right_tree_column, len(array)):
+                        if array[right_tree_row][right_tree_column] == "#":
+                            row_distance = right_tree_row - left_tree_row
+                            column_distance = right_tree_column - left_tree_column
+
+                            if (right_tree_row + row_distance < len(array)
+                                    and right_tree_column + column_distance < len(line)
+                                    and array[left_tree_row + row_distance][left_tree_column + column_distance] == "#"
+                                    and array[right_tree_row + row_distance][right_tree_column + column_distance] == "#"):
+
                                 tree_count += 1
 
     print(tree_count)
