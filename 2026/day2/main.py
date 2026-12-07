@@ -33,6 +33,5 @@ def count(line):
             index = num_steps % 6
     return num_steps
 
-
 if __name__ == '__main__':
     main()
